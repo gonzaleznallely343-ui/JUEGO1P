@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JUEGO1P.juego3n2"
+                        BackgroundColor="#F2F7FF"
+             Title="Medidas de Longitud">
+
+    <Grid>
+
+        <!-- ✅ IMAGEN DE FONDO PARA TODA LA PANTALLA Y SCROLL -->
+        <Image
+            Source="fondo1.png"
+Aspect="Fill"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+    
+        <ScrollView>
+            <VerticalStackLayout 
+                Padding="20" 
+                Spacing="20"  
+                MinimumHeightRequest="1500">
+
+            <!-- TÍTULO -->
+            <Label
+                Text="Clasifica las Medidas"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#1A237E"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Arrastra TODAS las tarjetas a su medida correcta"
+                FontSize="15"
+                TextColor="#333"
+                HorizontalOptions="Center" />
+            <!-- TIMER -->
+            <Frame
+    BackgroundColor="#1A237E"
+    CornerRadius="18"
+    Padding="10"
+    HorizontalOptions="Center"
+    HasShadow="True">
+
+                <Label
+        x:Name="TimerLabel"
+        Text="Tiempo: 60 s"
+        FontSize="20"
+        FontAttributes="Bold"
+        TextColor="White"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+            </Frame>
+
+            <!-- TARJETAS -->
+            <Frame
+                BackgroundColor="White"
+                CornerRadius="20"
+                Padding="15"
+                HasShadow="True">
+
+                <VerticalStackLayout
+                    x:Name="ObjetosPanel"
+                    Spacing="12" />
+            </Frame>
+
+            <!-- ZONAS DE DESTINO -->
+            <VerticalStackLayout Spacing="14">
+
+                <!-- METRO -->
+                <Frame x:Name="MetroFrame"
+       HeightRequest="150"
+       CornerRadius="18"
+       BackgroundColor="#E3F2FD"
+       HasShadow="True">
+                    <VerticalStackLayout x:Name="MetroStack" Spacing="6">
+                        <Label Text="METRO (m)"
+               FontSize="18"
+               FontAttributes="Bold"
+               TextColor="#0D47A1"
+               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- CENTÍMETRO -->
+                <Frame x:Name="CentimetroFrame"
+       HeightRequest="150"
+       CornerRadius="18"
+       BackgroundColor="#FFF3E0"
+       HasShadow="True">
+                    <VerticalStackLayout x:Name="CentimetroStack" Spacing="6">
+                        <Label Text="CENTÍMETRO (cm)"
+               FontSize="18"
+               FontAttributes="Bold"
+               TextColor="#E65100"
+               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- KILÓMETRO -->
+                <Frame x:Name="KilometroFrame"
+       HeightRequest="150"
+       CornerRadius="18"
+       BackgroundColor="#E8F5E9"
+       HasShadow="True">
+                    <VerticalStackLayout x:Name="KilometroStack" Spacing="6">
+                        <Label Text="KILÓMETRO (km)"
+               FontSize="18"
+               FontAttributes="Bold"
+               TextColor="#1B5E20"
+               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+
+            <!-- ESTADO -->
+            <Label
+                x:Name="RondaLabel"
+                Text="Ronda 1"
+                FontSize="18"
+                FontAttributes="Bold"
+                TextColor="#000"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="ScoreLabel"
+                Text="Puntaje: 0"
+                FontSize="18"
+                TextColor="#000"
+                HorizontalOptions="Center" />
+
+            <!-- BOTÓN -->
+            <Button x:Name="ReiniciarBtn"
+        Text="Reiniciar Juego"
+        IsVisible="False"
+        CornerRadius="20"
+        BackgroundColor="#3949AB"
+        TextColor="White"
+        Clicked="OnRestart" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+    </Grid>
+
+</ContentPage>

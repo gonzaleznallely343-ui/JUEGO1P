@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JUEGO1P.juego2n3"
+             Title="Nivel3"
+             BackgroundColor="#F3F7FF">
+    <ContentPage.Resources>
+
+        <Style x:Key="RespuestaBtn" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#5AB3FF" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="HeightRequest" Value="56" />
+            <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+        </Style>
+
+        <Style x:Key="SmallBtn" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#D9F1FF"/>
+            <Setter Property="TextColor" Value="#2A82B8"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="HeightRequest" Value="40"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid>
+
+        <Image Source="j2.png" Aspect="Fill" 
+               HorizontalOptions="Fill" VerticalOptions="Fill"/>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="18" Spacing="18">
+
+                <!-- HEADER -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Cazador de Números" FontSize="14" TextColor="#7DBBE6"/>
+                        <Label Text="Nivel 3 – Desafío" FontSize="22" FontAttributes="Bold" TextColor="#2A82B8"/>
+                        <Label x:Name="LblProgresoMini3" Text="Pregunta 1 / 10" FontSize="12" TextColor="#5EA0C8"/>
+                    </VerticalStackLayout>
+
+                    <Button Grid.Column="1" Style="{StaticResource SmallBtn}" 
+                    Text="Reiniciar" 
+                     Clicked="OnReiniciarClicked"
+                       VerticalOptions="Center" HorizontalOptions="End"/>
+                </Grid>
+
+                <!-- TARJETA -->
+                <Frame CornerRadius="16" Padding="14" BackgroundColor="White">
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label x:Name="LblEnunciado3"
+                               Text="Enunciado..."
+                               FontSize="18" FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"
+                               TextColor="#1C5A78"/>
+
+                        <Frame CornerRadius="12" Padding="10" BackgroundColor="#DFF4FF">
+                            <VerticalStackLayout>
+                                <Label Text="Información:" FontAttributes="Bold" TextColor="#2A82B8"/>
+                                <Label x:Name="LblInfo3"
+                                       Text="Observa las propiedades."
+                                       TextColor="#3E7C9E"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Frame CornerRadius="10" Padding="10" BorderColor="#C2ECFF">
+                            <Label x:Name="LblNumeroGrande3"
+                                   Text=""
+                                   FontSize="26" FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"/>
+                        </Frame>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- RESPUESTAS -->
+                <VerticalStackLayout Spacing="12">
+                    <Button x:Name="BtnA3" Style="{StaticResource RespuestaBtn}" Clicked="SeleccionarRespuesta"/>
+                    <Button x:Name="BtnB3" Style="{StaticResource RespuestaBtn}" Clicked="SeleccionarRespuesta"/>
+                    <Button x:Name="BtnC3" Style="{StaticResource RespuestaBtn}" Clicked="SeleccionarRespuesta"/>
+                </VerticalStackLayout>
+
+                <Label x:Name="LblTiempo3" Text="Tiempo: 15" FontSize="16" HorizontalOptions="Center"/>
+                <Label x:Name="LblResultado3" Text="" FontSize="18" HorizontalOptions="Center"/>
+
+                <!-- PROGRESO -->
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Frame CornerRadius="14" WidthRequest="28" HeightRequest="28" BackgroundColor="#C9EEFF" Padding="0">
+                            <BoxView x:Name="P0_3"/>
+                        </Frame>
+                        <Frame CornerRadius="14" WidthRequest="28" HeightRequest="28" BackgroundColor="#C9EEFF" Padding="0">
+                            <BoxView x:Name="P1_3"/>
+                        </Frame>
+                        <Frame CornerRadius="14" WidthRequest="28" HeightRequest="28" BackgroundColor="#C9EEFF" Padding="0">
+                            <BoxView x:Name="P2_3"/>
+                        </Frame>
+                        <Frame CornerRadius="14" WidthRequest="28" HeightRequest="28" BackgroundColor="#C9EEFF" Padding="0">
+                            <BoxView x:Name="P3_3"/>
+                        </Frame>
+                        <Frame CornerRadius="14" WidthRequest="28" HeightRequest="28" BackgroundColor="#C9EEFF" Padding="0">
+                            <BoxView x:Name="P4_3"/>
+                        </Frame>
+                        <Frame CornerRadius="14" WidthRequest="28" HeightRequest="28" BackgroundColor="#C9EEFF" Padding="0">
+                            <BoxView x:Name="P5_3"/>
+                        </Frame>
+                        <Frame CornerRadius="14" WidthRequest="28" HeightRequest="28" BackgroundColor="#C9EEFF" Padding="0">
+                            <BoxView x:Name="P6_3"/>
+                        </Frame>
+                        <Frame CornerRadius="14" WidthRequest="28" HeightRequest="28" BackgroundColor="#C9EEFF" Padding="0">
+                            <BoxView x:Name="P7_3"/>
+                        </Frame>
+                        <Frame CornerRadius="14" WidthRequest="28" HeightRequest="28" BackgroundColor="#C9EEFF" Padding="0">
+                            <BoxView x:Name="P8_3"/>
+                        </Frame>
+                        <Frame CornerRadius="14" WidthRequest="28" HeightRequest="28" BackgroundColor="#C9EEFF" Padding="0">
+                            <BoxView x:Name="P9_3"/>
+                        </Frame>
+                    </HorizontalStackLayout>
+                    <Grid Padding="6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Frame x:Name="Avatar3" WidthRequest="56" HeightRequest="56" CornerRadius="28" BackgroundColor="#5AB3FF">
+                            <Label Text="TU" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" TextColor="White"/>
+                        </Frame>
+
+                        <Label x:Name="LblPuntaje3" Grid.Column="1" 
+                               Text="Puntaje: 0 / 10"
+                               FontSize="16"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

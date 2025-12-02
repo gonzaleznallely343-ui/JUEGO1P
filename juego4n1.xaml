@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JUEGO1P.juego4n1"
+            Title="TimeRush: Siglos y Decadas"
+           BackgroundColor="#F4F7FF"
+             Shell.NavBarIsVisible="True">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12" Spacing="12">
+
+            <!-- CABECERA -->
+            <HorizontalStackLayout VerticalOptions="Start" HorizontalOptions="FillAndExpand" Spacing="10">
+                <VerticalStackLayout HorizontalOptions="StartAndExpand">
+                    <Label Text="Time Defender" FontSize="20" FontAttributes="Bold" TextColor="#1C5A78" />
+                    <Label x:Name="InstructionLabel"
+                           Text="Escucha la instrucción. Luego atrapa las orbes correctas según: Siglo / Década / Lustro."
+                           FontSize="13" TextColor="#2A82B8" LineBreakMode="WordWrap"/>
+                    <Label x:Name="TargetLabel"
+                           Text="Objetivo: —"
+                           FontSize="14"
+                           TextColor="#185a8a"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout HorizontalOptions="End">
+                    <Label x:Name="RoundLabel" Text="Ronda: 1" HorizontalOptions="End"/>
+                    <Label x:Name="ScoreLabel" Text="Puntaje: 0" HorizontalOptions="End"/>
+                    <Label x:Name="LivesLabel" Text="Vidas: 3" HorizontalOptions="End"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <!-- Power-ups con cooldown visual -->
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                <StackLayout Spacing="4" HorizontalOptions="Center">
+                    <Button x:Name="PowerSlowBtn" Text="⏳ Ralentizar" CornerRadius="16" WidthRequest="120" />
+                    <Label x:Name="PowerSlowCd" Text="" FontSize="10" HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <StackLayout Spacing="4" HorizontalOptions="Center">
+                    <Button x:Name="PowerClearBtn" Text="🧹 Limpiar malas" CornerRadius="16" WidthRequest="120" />
+                    <Label x:Name="PowerClearCd" Text="" FontSize="10" HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <StackLayout Spacing="4" HorizontalOptions="Center">
+                    <Button x:Name="PowerX2Btn" Text="✦ x2 Puntos" CornerRadius="16" WidthRequest="120" />
+                    <Label x:Name="PowerX2Cd" Text="" FontSize="10" HorizontalOptions="Center"/>
+                </StackLayout>
+            </HorizontalStackLayout>
+
+            <!-- Área de juego: AbsoluteLayout para colocar orbes que caen -->
+            <Frame CornerRadius="12" Padding="8" BackgroundColor="White" HasShadow="True">
+                <AbsoluteLayout x:Name="OrbContainer" HeightRequest="520" WidthRequest="1000">
+                    <!-- Orbes se crearán dinámicamente -->
+                </AbsoluteLayout>
+            </Frame>
+
+            <!-- Barra de tiempo y combo -->
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                <ProgressBar x:Name="RoundProgress" Progress="1" HorizontalOptions="FillAndExpand" HeightRequest="8"/>
+                <Label x:Name="TimerLabel" Text="00:25" VerticalOptions="Center" WidthRequest="60" HorizontalTextAlignment="Center"/>
+                <Label x:Name="ComboLabel" Text="Combo: x1" VerticalOptions="Center" HorizontalOptions="End"/>
+            </HorizontalStackLayout>
+
+            <!-- Controles inferiores -->
+            <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                <Button x:Name="StartBtn" Text="Iniciar Ronda" CornerRadius="18" WidthRequest="140"/>
+                <Button x:Name="ReiniciarBtn" Text="Reiniciar Juego" CornerRadius="18" WidthRequest="140" IsVisible="False"/>
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="12" Color="Transparent"/>
+
+            <Label Text="Instrucciones rápidas:" FontAttributes="Bold" TextColor="#1C5A78"/>
+            <Label Text="• Escucha la instrucción por voz. Mientras habla no puedes tocar orbes ni usar power-ups." LineBreakMode="WordWrap"/>
+            <Label Text="• Toca solo orbes que cumplan la instrucción. Las correctas suman, las incorrectas restan vida." LineBreakMode="WordWrap"/>
+            <Label Text="• Mantén combos para obtener multiplicadores." LineBreakMode="WordWrap"/>
+
+            <BoxView HeightRequest="30" Color="Transparent"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

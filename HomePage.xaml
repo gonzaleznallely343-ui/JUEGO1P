@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JUEGO1P.HomePage">
+
+    <Grid>
+
+
+        <!-- ✅ IMAGEN DE FONDO PARA TODA LA PANTALLA Y SCROLL -->
+        <Image
+            Source="fondoprin.png"
+            Aspect="Fill"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+            <!-- TARJETA DE BIENVENIDA -->
+            <Frame CornerRadius="30"
+                 Padding="0"
+                 HeightRequest="200"
+                 HasShadow="True"
+                 BackgroundColor="Transparent"
+                 BorderColor="Transparent">
+
+                <Image Source="bienve.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill"
+           VerticalOptions="Fill"/>
+            </Frame>
+
+
+            <!-- ICONOS INFORMATIVOS -->
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="15">
+
+                <Frame CornerRadius="20" HeightRequest="70" BackgroundColor="White" HasShadow="True">
+                    <Image  Aspect="AspectFit" Margin="10"/>
+                </Frame>
+
+                <Frame CornerRadius="20" HeightRequest="70" BackgroundColor="White" HasShadow="True">
+                    <Image  Aspect="AspectFit" Margin="10"/>
+                </Frame>
+
+                <Frame CornerRadius="20" HeightRequest="70" BackgroundColor="White" HasShadow="True">
+                    <Image  Aspect="AspectFit" Margin="10"/>
+                </Frame>
+
+                <Frame CornerRadius="20" HeightRequest="70" BackgroundColor="White" HasShadow="True">
+                    <Image  Aspect="AspectFit" Margin="10"/>
+                </Frame>
+
+            </Grid>
+
+
+            <!-- SECCIÓN 5to -->
+            <Label Text="5to Año de Básica"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#222"/>
+
+            <ScrollView Orientation="Horizontal">
+                <HorizontalStackLayout Spacing="15">
+
+                    <!-- 1. COORDENADAS -->
+                    <Frame WidthRequest="230" HeightRequest="230"
+                           CornerRadius="25"
+                           Padding="0"
+                           BackgroundColor="White"
+                           HasShadow="True">
+
+                        <Grid>
+
+                            <!-- Imagen rellenando -->
+                            <Image Source="juego1.png"
+                                   Aspect="AspectFill"/>
+
+                            <!-- Capa morada transparente -->
+                                <BoxView Color="#667B7BFF"
+                                     VerticalOptions="End"
+                                     HeightRequest="100"/>
+
+                            <!-- Contenido inferior -->
+                            <VerticalStackLayout VerticalOptions="End"
+                                                 Padding="15"
+                                                 Spacing="5">
+
+                                <Label Text="Coordenadas"
+                                       TextColor="White"
+                                       FontAttributes="Bold"
+                                       FontSize="20"/>
+
+                                <Button Text="Ingresar"
+        HeightRequest="40"
+        CornerRadius="15"
+        BackgroundColor="#A855F5" 
+        TextColor="White"
+        Command="{Binding GoToLevelsCommand}"
+        CommandParameter="LevelsPage"/>
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Frame>
+
+
+
+                    <!-- 2. FRACCIONES -->
+                    <Frame WidthRequest="230" HeightRequest="230"
+                           CornerRadius="25"
+                           Padding="0"
+                           BackgroundColor="White"
+                           HasShadow="True">
+
+                        <Grid>
+
+                            <Image Source="juego2.png" Aspect="AspectFill"/>
+                                <BoxView Color="#667B7BFF" VerticalOptions="End" HeightRequest="100"/>
+
+                            <VerticalStackLayout VerticalOptions="End" Padding="15" Spacing="5">
+
+                                <Label Text="Números naturales "
+                                       TextColor="White"
+                                       FontAttributes="Bold"
+                                       FontSize="20"/>
+
+                                <Button Text="Ingresar"
+                                        HeightRequest="40"
+                                        CornerRadius="15"
+                                        BackgroundColor="#A855F5" 
+                                        TextColor="White"
+                                        Command="{Binding GoToLevelsCommand}"
+                                        CommandParameter="NumerosPage"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+
+
+
+                    <!-- 3. LONGITUDES -->
+                    <Frame WidthRequest="230" HeightRequest="230"
+                           CornerRadius="25"
+                           Padding="0"
+                           BackgroundColor="White"
+                           HasShadow="True">
+
+                        <Grid>
+
+                            <Image Source="juego3.png" Aspect="AspectFill"/>
+                                <BoxView Color="#667B7BFF" VerticalOptions="End" HeightRequest="100"/>
+
+                            <VerticalStackLayout VerticalOptions="End" Padding="15" Spacing="5">
+
+                                <Label Text="Medidas"
+                                       TextColor="White"
+                                       FontAttributes="Bold"
+                                       FontSize="20"/>
+
+                                <Button Text="Ingresar"
+                                        HeightRequest="40"
+                                        CornerRadius="15"
+                                        BackgroundColor="#A855F5"
+                                        TextColor="White"
+                                        Command="{Binding GoToLevelsCommand}"
+                                        CommandParameter="MedidasPage"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+
+
+                        <!-- Adiciones y sustracciones -->
+                        <Frame WidthRequest="230" HeightRequest="230"
+             CornerRadius="25"
+             Padding="0"
+             BackgroundColor="White"
+             HasShadow="True">
+
+                            <Grid>
+
+                                <Image Source="juego2.png" Aspect="AspectFill"/>
+                                <BoxView Color="#667B7BFF" VerticalOptions="End" HeightRequest="100"/>
+
+                                <VerticalStackLayout VerticalOptions="End" Padding="15" Spacing="5">
+
+                                    <Label Text="Adiciones y sustracciones"
+                         TextColor="White"
+                         FontAttributes="Bold"
+                         FontSize="20"/>
+
+                                    <Button Text="Ingresar"
+                          HeightRequest="40"
+                          CornerRadius="15"
+                          BackgroundColor="#A855F5" 
+                          TextColor="White"
+                          Command="{Binding GoToLevelsCommand}"
+                          CommandParameter="SustracPage"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+
+
+                    </HorizontalStackLayout>
+            </ScrollView>
+
+              
+
+
+                <!-- SECCIÓN 6to -->
+            <Label Text="6to Año de Básica"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#222"/>
+
+            <ScrollView Orientation="Horizontal">
+                <HorizontalStackLayout Spacing="15">
+
+                    <!-- 4. ÁNGULOS -->
+                    <Frame WidthRequest="230" HeightRequest="230"
+                           CornerRadius="25"
+                           Padding="0"
+                           BackgroundColor="White"
+                           HasShadow="True">
+
+                        <Grid>
+
+                            <Image Source="juego4.png" Aspect="AspectFill"/>
+                            <BoxView Color="#667B7BFF" VerticalOptions="End" HeightRequest="100"/>
+
+                            <VerticalStackLayout VerticalOptions="End" Padding="15" Spacing="5">
+
+                                <Label Text="Ángulos"
+                                       TextColor="White"
+                                       FontAttributes="Bold"
+                                       FontSize="20"/>
+
+                                <Button Text="Ingresar"
+                                        HeightRequest="40"
+                                        CornerRadius="15"
+                                        BackgroundColor="#A855F5"
+                                        TextColor="White"
+                                        Command="{Binding GoToLevelsCommand}"
+                                        CommandParameter="AngulosPage"/>
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Frame>
+
+                </HorizontalStackLayout>
+            </ScrollView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    </Grid>
+
+</ContentPage>

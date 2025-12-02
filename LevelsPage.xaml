@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:local="clr-namespace:JUEGO1P"
+             x:Class="JUEGO1P.LevelsPage"
+            BackgroundColor="#FFFADA"
+            Title="Niveles">
+    
+
+    <Grid>
+        <!-- ✅ IMAGEN DE FONDO  -->
+        <Image
+            Source="j1.png"
+            Aspect="Fill"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+        <CarouselView x:Name="carousel"
+                      IndicatorView="indicator"
+                      HorizontalOptions="FillAndExpand"
+                      VerticalOptions="FillAndExpand">
+
+            <CarouselView.ItemsSource>
+                <x:Array Type="{x:Type local:LevelModel}">
+                    <local:LevelModel Title="NIVEL 1" Description="Coordenadas básicas - Nivel1" Image="nivel1.png" TargetPage="NewPage1" />
+                    <local:LevelModel Title="NIVEL 2" Description="Coordenadas intermedias - Nivel2" Image="nivel2.png" TargetPage="NewPage2" />
+                    <local:LevelModel Title="NIVEL 3" Description="Coordenadas avanzadas - Nivel3" Image="nivel3.png" TargetPage="NewPage3" />
+                </x:Array>
+            </CarouselView.ItemsSource>
+
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+
+                    <Grid Padding="20">
+                        <Frame CornerRadius="30"
+                   Padding="20"
+                   BackgroundColor="White"
+                   HasShadow="True"
+                   BorderColor="Transparent"
+                   VerticalOptions="Center"
+                   HeightRequest="500"
+                   TranslationY="5">
+
+                            <!-- SOMBRA REAL DE LA TARJETA -->
+                            <Frame.Shadow>
+                                <Shadow Brush="Black"
+                            Offset="6,6"
+                            Radius="15"
+                            Opacity="0.35"/>
+                            </Frame.Shadow>
+
+                            <VerticalStackLayout Spacing="15">
+
+                                <!-- Imagen con sombra -->
+                                <Frame HeightRequest="260"
+                           CornerRadius="20"
+                           Padding="0"
+                           BackgroundColor="Transparent"
+                           HasShadow="True"
+                           BorderColor="Transparent">
+                                    <Image Source="{Binding Image}" Aspect="AspectFill" />
+                                </Frame>
+
+                                <!-- Texto con MENOS espacio respecto a la imagen -->
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Title}"
+                               FontSize="25"
+                               HorizontalOptions="Center"
+                               FontAttributes="Bold" />
+
+                                    <Label Text="{Binding Description}"
+                               FontSize="18"
+                               HorizontalOptions="Center"
+                               TextColor="#666" />
+                                </VerticalStackLayout>
+
+                                <!-- Botón -->
+                                <Button Text="Iniciar"
+                            BackgroundColor="#FF9675"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="55"
+                            Command="{Binding Source={x:Reference carousel}, Path=BindingContext.GoCommand}"
+                            CommandParameter="{Binding}" />
+
+                            </VerticalStackLayout>
+
+                        </Frame>
+                    </Grid>
+
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <IndicatorView x:Name="indicator"
+                       HorizontalOptions="Center"
+                       VerticalOptions="End"
+                       Margin="0,0,0,20" />
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JUEGO1P.NewPage2"
+            xmlns:local="clr-namespace:JUEGO1P"
+                BackgroundColor="White"
+             Title="Nivel 2">
+    <Grid>
+
+        <!-- IMAGEN DE FONDO -->
+        <Image
+        Source="j1.png"
+         Aspect="Fill"
+        HorizontalOptions="Fill"
+        VerticalOptions="Fill" />
+
+
+        <ScrollView>
+            <VerticalStackLayout Spacing="10" Padding="0,0,0,40" HorizontalOptions="Fill">
+
+                <!-- SEMICÍRCULO SUPERIOR -->
+                <Grid HeightRequest="170">
+                    <GraphicsView
+                    x:Name="headerSemicircle"
+                    HeightRequest="170"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Start" />
+
+                    <Label x:Name="lblRondaGrande"
+                       Text="Ronda 1"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       FontSize="34"
+                       TextColor="#4A4A4A"
+                       FontAttributes="Bold" />
+                </Grid>
+
+                <!-- INSTRUCCIÓN Y TIEMPO (ENCIMA DE LA GRÁFICA) -->
+                <VerticalStackLayout Spacing="6" Padding="16,0" HorizontalOptions="FillAndExpand">
+                    <Label x:Name="lblInstruccionHeader"
+                       Text="Encuentra el punto ( , )"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#333"
+                       HorizontalOptions="Center" />
+
+                    <Label x:Name="lblTiempo"
+                       Text="Tiempo: 0:00"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#222"
+                       HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- GRÁFICA (mediana) -->
+                <Frame Margin="10,0" Padding="6" BackgroundColor="Transparent" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Center">
+                    <GraphicsView x:Name="gameCanvas"
+                              HeightRequest="420"
+                              WidthRequest="420"
+                              HorizontalOptions="Center"
+                              VerticalOptions="Center"
+                              Drawable="{x:Static local:GameDrawableNivel2.Instance}">
+                        <GraphicsView.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCanvasTapped"/>
+                        </GraphicsView.GestureRecognizers>
+                    </GraphicsView>
+                </Frame>
+
+                <!-- PUNTAJE (ABAJO DE LA GRÁFICA) -->
+                <Label x:Name="lblPuntaje"
+                   Text="Puntaje: 0/12"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#444"
+                   HorizontalOptions="Center"
+                   Margin="0,8,0,0"/>
+
+                <!-- BOTÓN INICIAR ABAJO -->
+                <Button x:Name="btnIniciar"
+                    Text="INICIAR"
+                    Clicked="OnIniciarClicked"
+                    BackgroundColor="#FFD54F"
+                    TextColor="Black"
+                    CornerRadius="28"
+                    WidthRequest="180"
+                    HeightRequest="60"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    Margin="0,12,0,0"/>
+
+                <!-- RESULTADOS AL FINAL (oculto hasta finalizar) -->
+                <VerticalStackLayout x:Name="resultsStack"
+                                 IsVisible="False"
+                                 Padding="12"
+                                 Spacing="6">
+                    <Label Text="Resultados finales:" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <!-- Aquí se cargarán filas con (objetivo | respuesta | ✅/❌) -->
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
